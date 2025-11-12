@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>張景智 — 個人特色</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1: #f5e8cf; /* base beige */
+  --bg2: #f7eecf; /* gradient light */
+  --panel: #ffffff;
+  --muted: #6b6b6b;
+  --text: #0b0b0b;
+  --gold: #D4AF37;
+  --black: #0b0b0b;
+  --nav-width:80px;
+  --radius:14px;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);}
+
+/* Layout */
+.wrap{display:flex;min-height:100vh;align-items:stretch}
+
+/* Sidebar */
+.sidebar{width:var(--nav-width);background:rgba(255,255,255,0.85);backdrop-filter: blur(6px);padding:18px 8px;box-shadow:2px 0 30px rgba(11,11,11,0.03);position:fixed;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
+.brand{font-weight:900;font-size:18px;color:var(--black);margin-bottom:6px}
+.subtitle{font-size:13px;color:var(--muted);margin-bottom:18px}
+
+/* Nav */
+.nav{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:10px;color:var(--black);text-decoration:none;font-weight:700;font-size:12px;width:56px} .nav a .label{display:none} .nav a svg{width:20px;height:20px} .icon-circle{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;}
+.nav a svg{width:18px;height:18px;flex-shrink:0}
+.nav a:hover{background:linear-gradient(90deg, rgba(212,175,55,0.06), rgba(212,175,55,0.03));transform:translateX(6px)}
+/* tooltip for narrow nav */
+.nav a{position:relative}
+.nav a .tooltip{position:absolute;left:60px;top:50%;transform:translateY(-50%);background:var(--panel);padding:8px 10px;border-radius:8px;box-shadow:0 8px 20px rgba(11,11,11,0.06);white-space:nowrap;display:none;font-weight:700}
+.nav a:hover .tooltip{display:block}
+
+.nav a.active{background:linear-gradient(90deg, rgba(212,175,55,0.09), rgba(212,175,55,0.04));box-shadow:inset 0 0 0 1px rgba(0,0,0,0.02)}
+
+/* Footer small text in sidebar */
+.sidefoot{margin-top:auto;font-size:12px;color:var(--muted);}
+
+/* Main area */
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:60px;margin-left:var(--nav-width)}
+
+/* Card */
+.card{background-image: linear-gradient(180deg, #ffffff, #fffdf8), url('data:image/svg+xml;base64,CjxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nMTIwJyBoZWlnaHQ9JzEyMCcgdmlld0JveD0nMCAwIDEyMCAxMjAnPgogIDxmaWx0ZXIgaWQ9J2YnPjxmZVR1cmJ1bGVuY2UgYmFzZUZyZXF1ZW5jeT0nMC44JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNBIHR5cGU9J3RhYmxlJyB0YWJsZVZhbHVlcz0nMCAwLjA2Jy8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNmKScgb3BhY2l0eT0nMC4zNScgZmlsbD0nI2ZmZicvPgo8L3N2Zz4K');background-repeat:repeat;background-size:120px 120px;width:min(920px,86%);background:var(--panel);border-radius:18px;padding:22px 28px;display:flex;gap:22px;align-items:center;box-shadow:0 30px 80px rgba(11,11,11,0.06);position:relative;overflow:visible}
+.avatar{width:84px;height:84px;border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 10px 30px rgba(11,11,11,0.06)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.meta h1{font-size:20px;margin-bottom:6px}
+.meta p{margin:0;color:var(--muted);font-size:14px}
+.card .content{flex:1}
+.welcome{margin-top:8px;color:var(--text);font-weight:600}
+.desc{margin-top:8px;color:var(--muted);line-height:1.6}
+
+/* button */
+.actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:transparent;color:var(--black);cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--panel);border:1px solid rgba(0,0,0,0.06)}
+.btn.gold{background:var(--black);color:var(--gold);font-weight:800;border:1px solid rgba(0,0,0,0.06)}
+
+/* small corner decoration */
+.card:before{content:'';position:absolute;left:-80px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(212,175,55,0.06), transparent 40%);filter:blur(18px);opacity:0.9}
+
+/* responsive */
+@media(max-width:900px){.sidebar{position:relative;width:100%;display:flex;flex-direction:row;gap:12px;padding:12px;} .main{margin-left:0;padding:24px} .card{background-image: linear-gradient(180deg, #ffffff, #fffdf8), url('data:image/svg+xml;base64,CjxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nMTIwJyBoZWlnaHQ9JzEyMCcgdmlld0JveD0nMCAwIDEyMCAxMjAnPgogIDxmaWx0ZXIgaWQ9J2YnPjxmZVR1cmJ1bGVuY2UgYmFzZUZyZXF1ZW5jeT0nMC44JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdHlwZT0nc2F0dXJhdGUnIHZhbHVlcz0nMCcvPjxmZUNvbXBvbmVudFRyYW5zZmVyPjxmZUZ1bmNBIHR5cGU9J3RhYmxlJyB0YWJsZVZhbHVlcz0nMCAwLjA2Jy8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPgogIDxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNmKScgb3BhY2l0eT0nMC4zNScgZmlsbD0nI2ZmZicvPgo8L3N2Zz4K');background-repeat:repeat;background-size:120px 120px;flex-direction:column;align-items:flex-start} .actions{width:100%;justify-content:flex-end}}
+
+/* subtle animations */
+.fade-in-up{opacity:0;transform:translateY(10px);transition:all .45s cubic-bezier(.2,.9,.2,1);}
+.fade-in-up.show{opacity:1;transform:none}
+
+/* nav icons styling */
+.icon-circle{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));box-shadow:0 6px 10px rgba(11,11,11,0.03)}
+
+/* Enhanced modal visuals: backdrop blur/scale, card glow, open/close animations */
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.0); /* start transparent, animate in */
+  z-index: 9999;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* when visible, use 'show' class to trigger animations */
+.contact-modal.show {
+  display: flex;
+  animation: modalBackdropIn 420ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+/* hiding class for close animation */
+.contact-modal.hiding {
+  animation: modalBackdropOut 240ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+/* backdrop anims: fade and subtle scale (via transform on child) */
+@keyframes modalBackdropIn {
+  from { background: rgba(0,0,0,0); }
+  to   { background: rgba(0,0,0,0.45); }
+}
+@keyframes modalBackdropOut {
+  from { background: rgba(0,0,0,0.45); }
+  to   { background: rgba(0,0,0,0); }
+}
+
+/* contact card open: pop+fade */
+.contact-card {
+  background: linear-gradient(180deg, #ffffffee, #fffdf8);
+  padding: 28px 26px;
+  border-radius: 16px;
+  min-width: 320px;
+  max-width: 520px;
+  width: 88%;
+  box-shadow: 0 28px 80px rgba(0,0,0,.18);
+  border: 1px solid rgba(0,0,0,0.04);
+  transform-origin: center;
+  outline: none;
+}
+
+/* gold glow border */
+.contact-card.glow {
+  box-shadow: 0 28px 80px rgba(0,0,0,.18), 0 0 30px rgba(212,175,55,0.12), inset 0 0 18px rgba(212,175,55,0.03);
+  border: 1px solid rgba(212,175,55,0.18);
+}
+
+/* pop-in */
+.contact-modal.show .contact-card {
+  animation: contactPopIn 360ms cubic-bezier(.2,.9,.2,1) both;
+}
+@keyframes contactPopIn {
+  0% { opacity: 0; transform: translateY(18px) scale(.96); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* pop-out */
+.contact-modal.hiding .contact-card {
+  animation: contactPopOut 200ms cubic-bezier(.2,.9,.2,1) both;
+}
+@keyframes contactPopOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(12px) scale(.98); }
+}
+
+/* ensure buttons and actions stay visible on small screens */
+@media (max-width:420px){
+  .contact-card { padding:18px; width:94%; max-width:420px; }
+}
+
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="sidebar">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="icon-circle" aria-hidden="true"><img src="https://truth.bahamut.com.tw/s01/201003/174c4dec7bb0b57afd6752eaec2219d2.JPG" alt="logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover"></div><div class="brand" style="font-size:11px;display:none">張景智</div></div>
+      <nav class="nav">
+        <a href="index.html" class=""><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11.5L12 4l9 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21V12h14v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="label">首頁</span><span class="tooltip">首頁</span></a>
+        <a href="resume.html" class=""><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 7h10M7 11h10M7 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="label">個人履歷</span><span class="tooltip">個人履歷</span></a>
+        <a href="features.html" class="active"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="label">個人特色</span><span class="tooltip">個人特色</span></a>
+        <a href="portfolio.html" class=""><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 7V5a2 2 0 012-2h6a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="label">作品集</span><span class="tooltip">作品集</span></a>
+      </nav>
+      <div style="margin-top:auto"></div>
+      <div class="sidefoot">台中科技大學 · 23歲</div>
+      <div style="margin-top:18px"><a href="contact.html" class="btn gold-link" style="display:inline-block;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--black);color:var(--gold);text-decoration:none;font-weight:800">聯絡我</a></div>
+    </div>
+  <main class="main">
+    
+<section class="card fade-in-up">
+  <div class="avatar"><img src="https://truth.bahamut.com.tw/s01/201003/174c4dec7bb0b57afd6752eaec2219d2.JPG" alt="avatar"></div>
+  <div class="content">
+    <div class="meta"><h1>個人特色</h1><p class="subtitle">擅長運用 AI 輔助程式撰寫，CAVAN 簡報製作，以及 Photoshop 修圖製圖。</p></div>
+    <div style="margin-top:12px;color:var(--muted)">我喜歡把技術與設計結合，讓簡報與視覺更有說服力。</div>
+  </div>
+  <div class="actions">
+    <a class="btn" href="portfolio.html"><span class="label">作品集</span><span class="tooltip"></span></a>
+    <a class="btn gold" href="index.html">返回首頁</a>
+  </div>
+</section>
+
+  </main>
+</div>
+
+<!-- Contact modal (shared) -->
+<div class="contact-modal" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true" style="display:none">
+  <div class="contact-card">
+    <button class="contact-close" id="contactClose" aria-label="關閉" style="position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:18px;cursor:pointer">&times;</button>
+    <h3>聯絡我 — 張景智</h3>
+    <div style="margin-top:8px"><strong>Email:</strong> <a href="mailto:sorry12220@gmail.com">sorry12220@gmail.com</a></div>
+    <div style="margin-top:6px"><strong>電話:</strong> <a href="tel:0916130065">0916130065</a></div>
+    <div style="margin-top:6px"><strong>社群:</strong> <a href="https://www.instagram.com/toebt/" target="_blank">Instagram</a> | <a href="https://www.facebook.com/?locale=zh_TW" target="_blank">Facebook</a></div>
+    <div style="margin-top:12px" class="contact-actions">
+      <a class="btn gold" href="mailto:sorry12220@gmail.com">寄送 Email</a>
+      <a class="btn" href="https://www.instagram.com/toebt/" target="_blank">前往 IG</a>
+      <a class="btn" href="https://www.facebook.com/?locale=zh_TW" target="_blank">前往 FB</a>
+      <a class="btn" href="contact.html">聯絡表單</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// simple entrance animation for content
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.fade-in-up').forEach(function(el, i){ setTimeout(function(){ el.classList.add('show'); }, 80 * i + 120); });
+
+  // modal open handlers for gold buttons
+  var modal = document.getElementById('contactModal');
+  var contactLinks = document.querySelectorAll('.gold-link, .btn.gold');
+  contactLinks.forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); modal.style.display='flex'; modal.classList.add('show'); }); });
+  var close = document.getElementById('contactClose');
+  if(close) close.addEventListener('click', function(){ modal.style.display='none'; modal.classList.remove('show'); });
+  
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.style.display = 'none';
+});
+
+});
+</script>
+<script>
+
+// Modal open/close handlers with animations and esc key support
+(function(){
+  var modal = document.getElementById('contactModal');
+  if(!modal) return;
+  var openTargets = document.querySelectorAll('.gold-link, .btn.gold, a[href="contact.html"]');
+  var closeBtn = modal.querySelector('.contact-close');
+
+  function openModal(e){
+    if(e) e.preventDefault();
+    // mark show and add glow after a tick
+    modal.classList.remove('hiding');
+    modal.style.display = 'flex';
+    // force reflow
+    void modal.offsetWidth;
+    modal.classList.add('show');
+    var card = modal.querySelector('.contact-card');
+    if(card) {
+      // add glow slightly after show to enhance effect
+      setTimeout(function(){ card.classList.add('glow'); }, 200);
+      card.setAttribute('tabindex', '-1');
+      card.focus();
+    }
+    // trap focus (simple)
+    document.addEventListener('keydown', escHandler);
+  }
+
+  function closeModal(){
+    if(!modal.classList.contains('show')) return;
+    modal.classList.remove('show');
+    modal.classList.add('hiding');
+    // remove glow quickly
+    var card = modal.querySelector('.contact-card');
+    if(card) card.classList.remove('glow');
+    // wait for animation to finish then hide
+    setTimeout(function(){
+      modal.style.display = 'none';
+      modal.classList.remove('hiding');
+      document.removeEventListener('keydown', escHandler);
+    }, 260);
+  }
+
+  function escHandler(e){
+    if(e.key === 'Escape') closeModal();
+  }
+
+  openTargets.forEach(function(el){
+    el.addEventListener('click', openModal);
+  });
+  if(closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+})();
+
+</script>
+
+<!-- data-chatgpt-home-handler: ensure '返回首頁' / '回首頁' buttons/links go to index.html -->
+<script>
+(function(){
+  try {
+    var els = document.querySelectorAll('a, button');
+    els.forEach(function(e){
+      var txt = (e.textContent || '').trim();
+      if(txt === '返回首頁' || txt === '回首頁'){ 
+        if(e.tagName === 'A'){ e.setAttribute('href', 'index.html'); }
+        else { e.addEventListener('click', function(ev){ ev.preventDefault(); window.location.href = 'index.html'; }); }
+      }
+    });
+  } catch (err) { console.error(err); }
+})();
+</script>
+
+
+<!-- HOME_REDIRECT_FIX -->
+<script>
+document.querySelectorAll('a,button').forEach(e=>{
+  if(e.textContent.trim().includes('返回首頁') || e.textContent.trim().includes('回首頁')){
+    if(e.tagName==='A'){ e.href='index.html'; }
+    else { e.onclick=()=>location.href='index.html'; }
+  }
+});
+</script>
+
+
+<!-- FORCE_HOME_REDIRECT -->
+<script>
+(function(){
+  function isHomeText(node){
+    if(!node) return false;
+    var txt = (node.textContent || '').trim();
+    return txt === '返回首頁' || txt === '回首頁';
+  }
+  // Capture phase listener to override other handlers
+  document.addEventListener('click', function(ev){
+    try{
+      var el = ev.target;
+      // walk up to find button or anchor up to 4 levels
+      var depth = 0;
+      while(el && depth < 6 && el !== document){
+        if(isHomeText(el) && (el.tagName === 'A' || el.tagName === 'BUTTON' || el.getAttribute && el.getAttribute('role')==='button')){
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          // small delay to allow any UI animations to start, then navigate
+          setTimeout(function(){ window.location.href = 'index.html'; }, 10);
+          return;
+        }
+        el = el.parentNode;
+        depth++;
+      }
+    }catch(e){ console.error(e); }
+  }, true); // use capture
+  // additionally, set href/onclick on matching nodes initially (best-effort)
+  function patchExisting(){
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('a, button, [role=button]'));
+    nodes.forEach(function(n){
+      if(isHomeText(n)){
+        if(n.tagName === 'A') n.setAttribute('href','index.html');
+        else n.onclick = function(e){ e.preventDefault(); window.location.href='index.html'; };
+      }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', patchExisting);
+  } else patchExisting();
+})();
+</script>
+
+</body>
+</html>

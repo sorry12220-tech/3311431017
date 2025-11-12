@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>chatgpt 參考內容 — 張景智</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ... (same content as generated earlier, shortened placeholder for example) ... */
+</style>
+</head>
+<body>
+<div>ChatGPT page placeholder</div>
+
+<!-- data-chatgpt-home-handler: ensure '返回首頁' / '回首頁' buttons/links go to index.html -->
+<script>
+(function(){
+  try {
+    var els = document.querySelectorAll('a, button');
+    els.forEach(function(e){
+      var txt = (e.textContent || '').trim();
+      if(txt === '返回首頁' || txt === '回首頁'){ 
+        if(e.tagName === 'A'){ e.setAttribute('href', 'index.html'); }
+        else { e.addEventListener('click', function(ev){ ev.preventDefault(); window.location.href = 'index.html'; }); }
+      }
+    });
+  } catch (err) { console.error(err); }
+})();
+</script>
+
+
+<!-- HOME_REDIRECT_FIX -->
+<script>
+document.querySelectorAll('a,button').forEach(e=>{
+  if(e.textContent.trim().includes('返回首頁') || e.textContent.trim().includes('回首頁')){
+    if(e.tagName==='A'){ e.href='index.html'; }
+    else { e.onclick=()=>location.href='index.html'; }
+  }
+});
+</script>
+
+
+<!-- FORCE_HOME_REDIRECT -->
+<script>
+(function(){
+  function isHomeText(node){
+    if(!node) return false;
+    var txt = (node.textContent || '').trim();
+    return txt === '返回首頁' || txt === '回首頁';
+  }
+  // Capture phase listener to override other handlers
+  document.addEventListener('click', function(ev){
+    try{
+      var el = ev.target;
+      // walk up to find button or anchor up to 4 levels
+      var depth = 0;
+      while(el && depth < 6 && el !== document){
+        if(isHomeText(el) && (el.tagName === 'A' || el.tagName === 'BUTTON' || el.getAttribute && el.getAttribute('role')==='button')){
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          // small delay to allow any UI animations to start, then navigate
+          setTimeout(function(){ window.location.href = 'index.html'; }, 10);
+          return;
+        }
+        el = el.parentNode;
+        depth++;
+      }
+    }catch(e){ console.error(e); }
+  }, true); // use capture
+  // additionally, set href/onclick on matching nodes initially (best-effort)
+  function patchExisting(){
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('a, button, [role=button]'));
+    nodes.forEach(function(n){
+      if(isHomeText(n)){
+        if(n.tagName === 'A') n.setAttribute('href','index.html');
+        else n.onclick = function(e){ e.preventDefault(); window.location.href='index.html'; };
+      }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', patchExisting);
+  } else patchExisting();
+})();
+</script>
+
+</body>
+</html>
